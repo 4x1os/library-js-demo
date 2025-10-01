@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="./styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <h1>The library</h1>
+    <div class="shelf">
+    </div>
+    <button id="addEntry">new book entry</button>
+    <dialog id="addModal">
+        <h1>add a book</h1>
+        <form method="dialog" id="modal-entry">
+            <label for="title"> Book Title</label>
+            <input type="text" id="title" required>
+            <label for="author">Book Author</label>
+            <input type="text" id="author" required>
+            <label for="pages">Number of Pages</label>
+            <input type="text" id="pages" required> 
+            <button id="submit">Add Book</button>
+        </form>
+    </dialog>
+</body>
+</html>
