@@ -9,7 +9,7 @@ function Book(title, author, pages){
 };
 
 function displayRead(status){
-    if (status){
+    if (!status){
         return 'not read yet'
     } else {
         return 'already read'
@@ -35,10 +35,10 @@ function displayBook(){
         dataText.classList.add('data-box')
 
         const pagesText = document.createElement('p')
-        pages.textContent = book.pages.toString() + 'pages';
+        pagesText.textContent = book.pages.toString() + ' pages';
 
         const readText = document.createElement('p')
-        readText.textContent = 'Status: ' + displayRead(book.read);
+        readText.textContent = displayRead(book.read);
 
         infoText.append(titleText)
         infoText.append(authorText)
@@ -48,8 +48,34 @@ function displayBook(){
 
         divCard.append(infoText)
         divCard.append(dataText)
-        
+
+        const cardButtons = document.createElement("div")
+        cardButtons.classList.add("card-buttons")
+        const readbutton = document.createElement("button")
+        readbutton.id = "read"
+        readbutton.textContent = "mark as read"
+        if (book.read){
+            readbutton.textContent = "mark as unread"
+        }
+        const deleteButton = document.createElement("button")
+        deleteButton.id = "delete"
+        deleteButton.textContent = "remove book"
+
+        cardButtons.append(readbutton)
+        cardButtons.append(deleteButton)
+
+        divCard.append(cardButtons)
         container.append(divCard)
+
+        deleteButton.addEventListener('click', ()=>{
+            removeBook(book)
+        });
+
+        readbutton.addEventListener('click', ()=>{
+            book.read = !book.read;
+            displayBook();
+        });
+
     }
 }
 
@@ -57,6 +83,13 @@ function addBookToLibrary(book){
     library.push(book);
     displayBook();
 };
+
+function removeBook(book){
+    const ind = library.indexOf(book)
+    library.splice(ind,1);
+    displayBook();
+    console.log(library)
+}
 
 const addButton = document.querySelector("#addEntry");
 const dialog = document.querySelector("#addModal");
